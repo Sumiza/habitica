@@ -1,0 +1,29 @@
+version: "3"
+services:
+  HabiticaFlex:
+    volumes:
+      - /root/habitica:/habitica/:ro
+    environment:
+      - PIP_INSTALL=urlrequest
+      - GETURL=https://webhookbin.net/v1/bin/6bgergaa-bge4-435g-y45w-w4y5wyrhgr44w
+      - XCLIENT=wrthwrht-h54whw4-wh45h5w-54hh45h-aergergreg-flextodo
+      - XAPIUSER=wrthwrht-h54whw4-wh45h5w-54hh45h-aergergreg
+      - XAPIKEY=aergaregaerr-g54g54w-4564-hw54-wh54hw4hw45gw45
+    restart: always
+    image: sumizadocker/python-git:alpine
+    command: python /habitica/flextodo.py
+
+  HabiticaEmail:
+    volumes:
+      - /root/unisonsync/habitica:/habitica/:ro
+    environment:
+      - PIP_INSTALL=urlrequest
+      - XCLIENT=wrthwrht-h54whw4-wh45h5w-54hh45h-aergergreg-emailtodo
+      - XAPIUSER=wrthwrht-h54whw4-wh45h5w-54hh45h-aergergreg
+      - XAPIKEY=aergaregaerr-g54g54w-4564-hw54-wh54hw4hw45gw45
+      - EMAIL_USER=user@test.com
+      - EMAIL_PASS=SecretPassword
+      - EMAIL_DOMAIN=example.com
+    restart: always
+    image: sumizadocker/python-git:alpine
+    command: python /habitica/emailtodo.py
